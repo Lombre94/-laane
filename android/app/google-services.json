@@ -1,0 +1,39 @@
+{
+  "project_info": {
+    "project_number": "795136637236",
+    "project_id": "laane-5aaae",
+    "storage_bucket": "laane-5aaae.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:795136637236:android:0e0eb1939db2ddebbc4d61",
+        "android_client_info": {
+          "package_name": "com.laane.laane"
+        }
+      },
+      "oauth_client": [
+        {
+          "client_id": "795136637236-daou9k9o6caiek68m4cb3bfr58qca203.apps.googleusercontent.com",
+          "client_type": 3
+        }
+      ],
+      "api_key": [
+        {
+          "current_key": "AIzaSyDCWvgpVVU3GE7VJSWrguEGcEQ9nzPmoSg"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": [
+            {
+              "client_id": "795136637236-daou9k9o6caiek68m4cb3bfr58qca203.apps.googleusercontent.com",
+              "client_type": 3
+            }
+          ]
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}

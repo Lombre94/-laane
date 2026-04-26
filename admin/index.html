@@ -1,0 +1,309 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Laane Admin</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- ═══════════════ LOGIN ═══════════════ -->
+<div id="login-page" class="login-page">
+  <div class="login-card">
+    <div class="login-logo">
+      <span class="logo-icon">🎓</span>
+      <h1>Laane Admin</h1>
+      <p>Panneau d'administration</p>
+    </div>
+    <form id="login-form">
+      <div class="field">
+        <label>Email</label>
+        <input type="email" id="login-email" required placeholder="admin@laane.cm">
+      </div>
+      <div class="field">
+        <label>Mot de passe</label>
+        <input type="password" id="login-password" required placeholder="••••••••">
+      </div>
+      <div id="login-error" class="error-msg hidden"></div>
+      <button type="submit" id="login-btn" class="btn-primary btn-full">
+        Se connecter
+      </button>
+    </form>
+  </div>
+</div>
+
+<!-- ═══════════════ APP ═══════════════ -->
+<div id="app-page" class="app-page hidden">
+  <!-- Sidebar -->
+  <aside class="sidebar">
+    <div class="sidebar-header">
+      <span class="logo-icon-sm">🎓</span>
+      <span class="sidebar-title">Laane</span>
+    </div>
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" data-tab="dashboard">
+        <span class="nav-icon">📊</span> Tableau de bord
+      </a>
+      <a href="#" class="nav-item" data-tab="students">
+        <span class="nav-icon">👨‍🎓</span> Élèves
+      </a>
+      <a href="#" class="nav-item" data-tab="content">
+        <span class="nav-icon">📚</span> Contenu
+      </a>
+      <a href="#" class="nav-item" data-tab="stats">
+        <span class="nav-icon">📈</span> Statistiques
+      </a>
+      <a href="#" class="nav-item" data-tab="moderators">
+        <span class="nav-icon">🛡️</span> Modérateurs
+      </a>
+    </nav>
+    <div class="sidebar-footer">
+      <div class="user-badge" id="admin-email-display"></div>
+      <button class="btn-logout" id="logout-btn">Déconnexion</button>
+    </div>
+  </aside>
+
+  <!-- Main content -->
+  <main class="main-content">
+
+    <!-- ── DASHBOARD ── -->
+    <section id="tab-dashboard" class="tab-section active">
+      <h2 class="page-title">Tableau de bord</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-icon">👥</div>
+          <div class="stat-value" id="stat-total">—</div>
+          <div class="stat-label">Utilisateurs total</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🟢</div>
+          <div class="stat-value" id="stat-today">—</div>
+          <div class="stat-label">Actifs aujourd'hui</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">📅</div>
+          <div class="stat-value" id="stat-week">—</div>
+          <div class="stat-label">Actifs cette semaine</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-icon">🎯</div>
+          <div class="stat-value" id="stat-quizzes">—</div>
+          <div class="stat-label">Quizz complétés</div>
+        </div>
+      </div>
+      <div class="card mt-24">
+        <h3>Inscriptions récentes</h3>
+        <table class="table" id="recent-users-table">
+          <thead><tr><th>Nom</th><th>Email</th><th>Classe</th><th>Inscrit le</th></tr></thead>
+          <tbody id="recent-users-body"><tr><td colspan="4" class="loading-cell">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── ÉLÈVES ── -->
+    <section id="tab-students" class="tab-section hidden">
+      <div class="page-header">
+        <h2 class="page-title">Élèves</h2>
+        <div class="search-bar">
+          <input type="text" id="student-search" placeholder="Rechercher par nom, email ou téléphone…">
+        </div>
+      </div>
+      <div class="card">
+        <table class="table" id="students-table">
+          <thead>
+            <tr>
+              <th>Nom</th><th>Email</th><th>Téléphone</th>
+              <th>Classe</th><th>Inscription</th><th>Statut</th><th>Actions</th>
+            </tr>
+          </thead>
+          <tbody id="students-body"><tr><td colspan="7" class="loading-cell">Chargement…</td></tr></tbody>
+        </table>
+        <div class="pagination" id="students-pagination"></div>
+      </div>
+    </section>
+
+    <!-- ── CONTENU ── -->
+    <section id="tab-content" class="tab-section hidden">
+      <h2 class="page-title">Gestion du contenu</h2>
+
+      <div class="card mb-24">
+        <h3>Importer un cours (PDF → Markdown → Firestore)</h3>
+        <div class="form-grid">
+          <div class="field">
+            <label>Classe</label>
+            <select id="content-class">
+              <option value="">Sélectionner une classe</option>
+              <optgroup label="1er Cycle">
+                <option value="6eme">6ème</option>
+                <option value="5eme">5ème</option>
+                <option value="4eme">4ème</option>
+                <option value="3eme">3ème</option>
+              </optgroup>
+              <optgroup label="2ème Cycle">
+                <option value="2nde_a">2nde A</option>
+                <option value="2nde_c">2nde C</option>
+                <option value="1ere_a">1ère A</option>
+                <option value="1ere_c">1ère C</option>
+                <option value="1ere_d">1ère D</option>
+                <option value="tle_a">Terminale A</option>
+                <option value="tle_c">Terminale C</option>
+                <option value="tle_d">Terminale D</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label>Matière</label>
+            <select id="content-subject">
+              <option value="">Sélectionner une matière</option>
+              <option value="math">Mathématiques</option>
+              <option value="french">Français</option>
+              <option value="history">Histoire-Géo</option>
+              <option value="english">Anglais</option>
+              <option value="sciences">Sciences</option>
+              <option value="svt">SVT</option>
+              <option value="physics">Physique</option>
+              <option value="chemistry">Chimie</option>
+              <option value="computer">Informatique</option>
+              <option value="philosophy">Philosophie</option>
+              <option value="spanish">Espagnol</option>
+              <option value="german">Allemand</option>
+            </select>
+          </div>
+          <div class="field">
+            <label>ID Chapitre (ex: 1, 2, 3…)</label>
+            <input type="text" id="content-chapter-id" placeholder="1">
+          </div>
+          <div class="field">
+            <label>Titre du chapitre</label>
+            <input type="text" id="content-chapter-title" placeholder="Les fractions">
+          </div>
+        </div>
+        <div class="field mt-16">
+          <label>Fichier PDF</label>
+          <input type="file" id="content-pdf" accept=".pdf">
+        </div>
+        <div id="upload-progress" class="progress-bar hidden">
+          <div class="progress-steps">
+            <span id="step-extract" class="step">1. Extraction du texte</span>
+            <span id="step-save" class="step">2. Sauvegarde Firestore</span>
+          </div>
+          <div class="progress-track"><div id="progress-fill" class="progress-fill"></div></div>
+        </div>
+        <div id="upload-result" class="upload-result hidden"></div>
+        <div class="field-row mt-16">
+          <button id="upload-btn" class="btn-primary">Importer le cours</button>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Activer / Désactiver des chapitres</h3>
+        <div class="form-grid mb-16">
+          <div class="field">
+            <label>Classe</label>
+            <select id="toggle-class">
+              <option value="">Sélectionner</option>
+              <optgroup label="1er Cycle">
+                <option value="6eme">6ème</option>
+                <option value="5eme">5ème</option>
+                <option value="4eme">4ème</option>
+                <option value="3eme">3ème</option>
+              </optgroup>
+              <optgroup label="2ème Cycle">
+                <option value="2nde_a">2nde A</option>
+                <option value="2nde_c">2nde C</option>
+                <option value="1ere_a">1ère A</option>
+                <option value="1ere_c">1ère C</option>
+                <option value="1ere_d">1ère D</option>
+                <option value="tle_a">Terminale A</option>
+                <option value="tle_c">Terminale C</option>
+                <option value="tle_d">Terminale D</option>
+              </optgroup>
+            </select>
+          </div>
+          <div class="field">
+            <label>Matière</label>
+            <select id="toggle-subject">
+              <option value="">Sélectionner</option>
+              <option value="math">Mathématiques</option>
+              <option value="french">Français</option>
+              <option value="history">Histoire-Géo</option>
+              <option value="english">Anglais</option>
+              <option value="sciences">Sciences</option>
+              <option value="svt">SVT</option>
+              <option value="physics">Physique</option>
+              <option value="chemistry">Chimie</option>
+              <option value="computer">Informatique</option>
+              <option value="philosophy">Philosophie</option>
+              <option value="spanish">Espagnol</option>
+              <option value="german">Allemand</option>
+            </select>
+          </div>
+          <div class="field field-center">
+            <button id="toggle-load-btn" class="btn-secondary">Charger</button>
+          </div>
+        </div>
+        <div id="chapters-toggle-list"></div>
+      </div>
+    </section>
+
+    <!-- ── STATISTIQUES ── -->
+    <section id="tab-stats" class="tab-section hidden">
+      <h2 class="page-title">Statistiques</h2>
+      <div class="card mb-24">
+        <h3>Chapitres les plus étudiés</h3>
+        <table class="table" id="top-chapters-table">
+          <thead><tr><th>Classe</th><th>Matière</th><th>Chapitre</th><th>Quizz</th><th>Note moy.</th></tr></thead>
+          <tbody id="top-chapters-body"><tr><td colspan="5" class="loading-cell">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+      <div class="card">
+        <h3>Notes moyennes par matière</h3>
+        <table class="table" id="avg-scores-table">
+          <thead><tr><th>Matière</th><th>Quizz complétés</th><th>Note moyenne / 15</th></tr></thead>
+          <tbody id="avg-scores-body"><tr><td colspan="3" class="loading-cell">Chargement…</td></tr></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- ── MODÉRATEURS ── -->
+    <section id="tab-moderators" class="tab-section hidden">
+      <h2 class="page-title">Gestion des modérateurs</h2>
+      <div class="card mb-24">
+        <h3>Ajouter un modérateur</h3>
+        <div class="field-row">
+          <input type="email" id="mod-email-input" placeholder="email@exemple.com" class="input-inline">
+          <button id="add-mod-btn" class="btn-primary">Ajouter</button>
+        </div>
+        <div id="mod-msg" class="msg hidden"></div>
+      </div>
+      <div class="card">
+        <h3>Modérateurs actifs</h3>
+        <div id="moderators-list" class="loading-cell">Chargement…</div>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- ── CONFIRM DIALOG ── -->
+<div id="confirm-overlay" class="overlay hidden">
+  <div class="confirm-dialog">
+    <p id="confirm-msg"></p>
+    <div class="confirm-actions">
+      <button id="confirm-yes" class="btn-danger">Confirmer</button>
+      <button id="confirm-no" class="btn-secondary">Annuler</button>
+    </div>
+  </div>
+</div>
+
+<!-- Firebase SDK (compat) -->
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-auth-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.7.1/firebase-firestore-compat.js"></script>
+<!-- pdf.js -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js"></script>
+
+<script src="js/app.js"></script>
+</body>
+</html>

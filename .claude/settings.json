@@ -1,0 +1,15 @@
+{
+  "permissions": {
+    "allow": [
+      "Bash(flutter build *)",
+      "Bash(flutter doctor *)",
+      "Bash(firebase hosting:channel:list)",
+      "Bash(firebase deploy *)",
+      "Bash(gh auth *)",
+      "Bash(gh --version)",
+      "Bash(firebase appdistribution:distribute --help)",
+      "Bash(python3 -c \"import sys,json; d=json.load\\(sys.stdin\\); print\\(d['project_info']['project_number']\\); [print\\(c['client_info']['mobilesdk_app_id']\\) for c in d['client']]\")",
+      "Bash(python3 -c ' *)"
+    ]
+  }
+}

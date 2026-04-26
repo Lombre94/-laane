@@ -1,0 +1,29 @@
+{
+  "hosting": {
+    "public": "admin",
+    "ignore": [
+      "firebase.json",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  },
+  "flutter": {
+    "platforms": {
+      "android": {
+        "default": {
+          "projectId": "laane-5aaae",
+          "appId": "1:795136637236:android:0e0eb1939db2ddebbc4d61",
+          "fileOutput": "android/app/google-services.json"
+        }
+      },
+      "dart": {
+        "lib/firebase_options.dart": {
+          "projectId": "laane-5aaae",
+          "configurations": {
+            "android": "1:795136637236:android:0e0eb1939db2ddebbc4d61"
+          }
+        }
+      }
+    }
+  }
+}
